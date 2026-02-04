@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow: hidden;
+    text-align: center;
+    color: white;
+  }
+
+  h1 {
+    margin-top: 25px;
+    font-size: 2.2rem;
+    animation: pulse 1.5s infinite alternate;
+  }
+
+  @keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+  }
+
+  .dogs {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 15px;
+  }
+
+  .dogs img {
+    width: 130px;
+    border-radius: 25px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+    animation: wiggle 2s infinite;
+  }
+
+  @keyframes wiggle {
+    0% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+    100% { transform: rotate(-3deg); }
+  }
+
+  button {
+    padding: 16px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 40px;
+    margin: 25px 15px;
+    cursor: pointer;
+  }
+
+  #yes {
+    background: #ff1e56;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+
+  #no {
+    background: #eee;
+    color: #333;
+    position: absolute;
+    transition: top 0.15s, left 0.15s;
+  }
+
+  .heart, .confetti {
+    position: absolute;
+    font-size: 22px;
+    animation: floatUp 3s linear forwards;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-700px); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<h1 id="text">Will you be my Valentine? 🐶💘</h1>
+
+<div class="dogs">
+  <img src="dog1.jpg">
+  <img src="dog2.jpg">
+</div>
+
+<button id="yes">YES 💖</button>
+<button id="no">NO 🙈</button>
+
+<audio id="music" preload="auto">
+  <source src="die_with_a_smile.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const text = document.getElementById("text");
+const music = document.getElementById("music");
+
+// Set initial position
+noBtn.style.top = "75%";
+noBtn.style.left = "55%";
+
+// Move NO button away from finger/mouse
+function runAway(e) {
+  const btnRect = noBtn.getBoundingClientRect();
+  const screenW = window.innerWidth - btnRect.width;
+  const screenH = window.innerHeight - btnRect.height;
+
+  let newX = Math.random() * screenW;
+  let newY = Math.random() * screenH;
+
+  noBtn.style.left = newX + "px";
+  noBtn.style.top = newY + "px";
+}
+
+noBtn.addEventListener("mouseover", runAway);
+noBtn.addEventListener("touchstart", runAway);
+
+// Floating hearts
+function heart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.top = "100vh";
+  h.style.color = "#ffe0e6";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 3000);
+}
+setInterval(heart, 250);
+
+// YES click
+yesBtn.onclick = () => {
+  music.play();
+  text.innerHTML = "YAYYYY 💘 I KNEW IT 😍🐾";
+
+  for (let i = 0; i < 120; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.innerHTML = ["🎉","💖","✨","💘"][Math.floor(Math.random()*4)];
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.top = Math.random() * 100 + "vh";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3000);
+  }
+
+  noBtn.style.display = "none";
+};
+</script>
+
+</body>
+</html>
